@@ -1,6 +1,7 @@
 /* Supplied local GLB/PNG asset catalogue. Generated from the three model archives. */
 (function(){'use strict';
-const A=p=>encodeURI('/assets/models/'+p);
+const HF='https://huggingface.co/wsf-builder/glbmodel/resolve/main/';
+const A=p=>/\.glb$/i.test(p)?HF+p:encodeURI('/assets/models/'+p);
 const swords={}; const swordThumbs={};
 swords["나무검"]=A('sword.glb');
 swordThumbs["나무검"]=A('01_나무검.png');

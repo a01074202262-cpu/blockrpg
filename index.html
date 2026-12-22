@@ -459,7 +459,7 @@ const MT={slime:{hp:30,dmg:6,xp:12,g:3,sp:3.6,r:[21,40],n:12,sc:1,reach:1.8,rt:8
  goblin:{hp:90,dmg:14,xp:32,g:10,sp:5,r:[66,78],n:8,sc:1.1,reach:2.3,rt:10,nm:'고블린'},skeleton:{hp:140,dmg:20,xp:55,g:18,sp:5.5,r:[83,90],n:7,sc:1.15,reach:2.4,rt:12,nm:'해골 병사'},
  golem:{hp:500,dmg:38,xp:220,g:90,sp:3,r:[94,98],n:3,sc:2.4,reach:4.4,rt:30,nm:'골렘'}};
 const E=[];
-// 제공된 몬스터 GLB 로컬 라이브러리. 네트워크 외부 모델 대신 업로드된 에셋을 사용한다.
+// Hugging Face에 호스팅된 통합 몬스터 GLB를 URL로 불러온다.
 const RPG_GLTF_URLS=(window.RPG_MODEL_LIBRARY&&window.RPG_MODEL_LIBRARY.monsters)||{};
 function rpgModelUrl(type){return RPG_GLTF_URLS[type]||null}
 const RPG_GLTF_CACHE=Object.create(null);
