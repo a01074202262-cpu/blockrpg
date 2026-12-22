@@ -1235,11 +1235,13 @@ app.use(helmet({
   contentSecurityPolicy:{
     directives:{
       defaultSrc:["'self'"],
-      scriptSrc:["'self'","'unsafe-inline'","https://cdnjs.cloudflare.com"],
+      // Three.js GLTFLoader/SkeletonUtils는 jsDelivr에서 제공하고,
+      // GLB 모델은 Hugging Face resolve URL 및 해당 CDN으로부터 받아옵니다.
+      scriptSrc:["'self'","'unsafe-inline'","https://cdnjs.cloudflare.com","https://cdn.jsdelivr.net"],
       // ★ onclick / 인라인 이벤트 핸들러 허용 (이게 없으면 버튼 클릭이 전부 막힘)
       scriptSrcAttr:["'unsafe-inline'"],
       styleSrc:["'self'","'unsafe-inline'"],
-      connectSrc:["'self'","ws:","wss:"],
+      connectSrc:["'self'","ws:","wss:","https://huggingface.co","https://*.huggingface.co","https://*.hf.co"],
       imgSrc:["'self'","data:"],
       fontSrc:["'self'","data:"],
       objectSrc:["'none'"],
